@@ -1,0 +1,388 @@
+/* 
+   STRICT NEUMORPHISM UI KIT 
+   Background: #ECF0F3
+   Drop Shadow: 18px 18px 30px #D1D9E6, -18px -18px 30px #FFFFFF
+   Inner Shadow: inset 18px 18px 30px #D1D9E6, inset -18px -18px 30px #FFFFFF
+*/
+
+:root {
+    --bg-color: #ECF0F3;
+    --drop-shadow: 18px 18px 30px #D1D9E6, -18px -18px 30px #FFFFFF;
+    --drop-shadow-hover: 22px 22px 35px #D1D9E6, -22px -22px 35px #FFFFFF;
+    --inner-shadow: inset 18px 18px 30px #D1D9E6, inset -18px -18px 30px #FFFFFF;
+    --primary-gradient: linear-gradient(135deg, #6e8efb, #a777e3);
+    --text-color: #4a4a4a;
+    --heading-color: #313131;
+    --radius-pill: 50px;
+    --radius-card: 20px;
+    --blob-opacity: 0.1;
+}
+
+body.dark {
+    --bg-color: #1e2025;
+    --drop-shadow: 10px 10px 20px #16181c, -10px -10px 20px #26282e;
+    --drop-shadow-hover: 12px 12px 25px #16181c, -12px -12px 25px #26282e;
+    --inner-shadow: inset 10px 10px 20px #16181c, inset -10px -10px 20px #26282e;
+    --text-color: #b0b3b8;
+    --heading-color: #f5f6f7;
+    --blob-opacity: 0.2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Neue Haas Grotesk Display Pro', 'Neue Haas Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Background Blobs (Aura) */
+.bg-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: var(--blob-opacity);
+    transition: opacity 0.5s ease;
+}
+
+.blob-1 { background: #6e8efb; top: -10%; left: -10%; }
+.blob-2 { background: #a777e3; bottom: -10%; right: -10%; }
+.blob-3 { background: #ff758c; top: 40%; left: 30%; width: 400px; height: 400px; }
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Typography */
+h1, h2, h3 {
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 1rem; text-align: center; }
+h2 { font-size: 2.2rem; margin-bottom: 3rem; text-align: center; }
+h3 { font-size: 1.4rem; margin-bottom: 1.2rem; }
+
+.gradient-text {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* Navigation */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-color);
+    box-shadow: var(--drop-shadow);
+    padding: 1.2rem 0;
+    margin-bottom: 2rem;
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--heading-color);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Dark Mode Toggle Button */
+.theme-toggle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    box-shadow: var(--drop-shadow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    color: var(--heading-color);
+}
+
+.theme-toggle:active {
+    box-shadow: var(--inner-shadow);
+    transform: scale(0.9);
+}
+
+.theme-toggle i {
+    font-size: 1.2rem;
+}
+
+/* Sections */
+.section {
+    padding: 100px 0;
+}
+
+/* Profile Image */
+.hero {
+    padding: 80px 0;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-img-container {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    box-shadow: var(--drop-shadow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 3rem;
+    padding: 20px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-color);
+    box-shadow: var(--drop-shadow);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    outline: none;
+    /* Reset default browser button styling */
+    appearance: none; 
+    -webkit-appearance: none;
+}
+
+.btn span {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block; /* Penting biar tombol form gak error */
+}
+
+/* Sedikit ngangkat pas di-hover */
+.btn:hover {
+    box-shadow: var(--drop-shadow-hover);
+}
+
+/* Mendem ke dalam pas diklik */
+.btn:active {
+    box-shadow: var(--inner-shadow);
+    transform: scale(0.96);
+}
+
+/* Cards */
+.card {
+    background-color: var(--bg-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--drop-shadow);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    transition: all 0.4s ease;
+}
+
+/* Portfolio Hover Effect */
+.portfolio-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.portfolio-card:hover {
+    box-shadow: var(--inner-shadow);
+}
+
+.portfolio-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.portfolio-info {
+    padding: 2rem;
+}
+
+/* Grids */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 3rem;
+}
+
+/* Lists */
+.skill-list {
+    list-style: none;
+}
+
+.skill-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(209, 217, 230, 0.5);
+}
+
+/* INPUT FIELDS - STRICT RULES */
+input, textarea {
+    width: 100%;
+    background-color: var(--bg-color);
+    box-shadow: var(--inner-shadow);
+    border: none;
+    outline: none;
+    font-family: inherit;
+    color: var(--text-color);
+}
+
+input {
+    padding: 1.2rem 2rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 2rem;
+}
+
+textarea {
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius-card);
+    margin-bottom: 2rem;
+    resize: none;
+}
+
+/* Contact Specifics */
+.contact-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.contact-info-card {
+    padding: 2.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.contact-info-card i {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.contact-info-card h3 {
+    margin-bottom: 0;
+}
+
+.contact-info-card p {
+    font-weight: 600;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 60px 0;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .contact-container { grid-template-columns: 1fr; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.6rem; }
+}
